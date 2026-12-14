@@ -1,0 +1,42 @@
+Reproducible extraction — TDS 2026 Sep GA6, Q2 "The chart without a CSV"
+======================================================================
+
+Goal
+----
+Extract the exact revenue values from the GA6 interactive chart and write
+report.json in the required shape:
+
+  {"assignment": "<ID shown on the chart>",
+   "values": {"D01": <whole-dollar integer>, ...}}
+
+Procedure (agent + browser)
+---------------------------
+1. Sign in to https://exam.sanand.workers.dev/tds-2026-09-ga6 with the course
+   Google account. The question card exposes a signed link labelled
+   "Open your chart" whose URL ends with:
+       ...&questionId=q-night-chart-server
+   The question is only open during a short, unannounced window. Outside the
+   window the endpoint returns:
+       {"error":"No chart is currently available."}
+
+2. Poll that signed link from the signed-in browser session. When the window
+   opens, the same URL returns the chart payload (JSON) instead of the error.
+
+3. Parse the payload:
+   - assignment: the chart's assignment ID.
+   - values: one entry per date code (D01, D02, ...), each a whole-dollar
+     integer, using the exact values encoded in the chart data (not eyeballed
+     from the rendered axes).
+
+4. Write report.json with UTF-8 JSON:
+       {"assignment": "...", "values": {"D01": ..., "D02": ...}}
+
+5. Commit report.json, README.md and extract.txt at the same commit, push to a
+   public GitHub repository, and submit the permalink to report.json pinned to
+   that commit:
+       https://github.com/<owner>/<repo>/blob/<commit-sha>/report.json
+
+Privacy
+-------
+The signed chart URL contains a per-student token and email; it is kept out of
+this repository on purpose.
