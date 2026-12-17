@@ -52,5 +52,7 @@ Then read images/D01.png .. images/D12.png and record the displayed digits.
 Resulting report.json (this commit)
 -----------------------------------
 {"assignment":"28fc6b319d4f151d7f42ff27","values":{"D01":26018,"D02":64151,
-"D03":42663,"D04":52455,"D05":71596,"D06":71886,"D07":19984,"D08":74923,
-"D09":95453,"D10":55338,"D11":69662,"D12":74165}}
+"D03":42663,"D04":52455,"D05":71596,"D06":71886,"D07":19984,"D08":74023,
+"D09":95453,"D10":55538,"D11":69662,"D12":74165}}
+
+Note: the zero glyph is a slashed zero.
